@@ -2,15 +2,10 @@
 class ZazzleAlpha < Formula
   desc "Agent tools behind one launcher: zazzle (and z), a C# indexer and macOS fixers"
   homepage "https://github.com/david-brandt-the-icelander/zazzle"
-  url "https://github.com/david-brandt-the-icelander/zazzle/releases/download/v2.0.2-alpha/zazzle-macos-universal.tar.gz"
+  url "https://icelander.net/downloads/zazzle/v2.0.2-alpha/zazzle-macos-universal.tar.gz"
   version "2.0.2-alpha"
   sha256 "6a7da4d0df6ba04bc6035eb8f35229601eaeb298cd7b6d5fc1e3ea7540ccd53e"
   license "Unlicense"
-
-  bottle do
-    root_url "https://github.com/david-brandt-the-icelander/zazzle/releases/download/v2.0.2-alpha"
-    sha256 cellar: :any_skip_relocation, all: "214258aedf89413aceb168e3931fe5345f78d60f3dc4cb9f747e48fd6e5ccae5"
-  end
 
   depends_on :macos
   conflicts_with "zazzle", because: "both install the zazzle commands"
