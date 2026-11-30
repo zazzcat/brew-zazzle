@@ -1,11 +1,16 @@
 # Homebrew formula for zazzle; written by release/formula.sh on each release.
 class Zazzle < Formula
   desc "Agent tools behind one launcher: zazzle (and z), a C# indexer and macOS fixers"
-  homepage "https://github.com/david-brandt-the-icelander/zazzle"
-  url "https://icelander.net/downloads/zazzle/v1.6.0/zazzle-macos-universal.tar.gz"
-  version "1.6.0"
-  sha256 "e24dd40e96a0d51418f26ea4ce9744852d9aa7c189260014aa33a23289931249"
+  homepage "https://github.com/zazzcat/zazzle"
+  url "https://icelander.net/downloads/zazzle/v2.0.7/zazzle-macos-universal.tar.gz"
+  version "2.0.7"
+  sha256 "4b10a2100f37f3e9b302e023bc876457d4eaee7a281816d42d497777d3b08962"
   license "Unlicense"
+
+  bottle do
+    root_url "https://icelander.net/downloads/zazzle/v2.0.7"
+    sha256 cellar: :any_skip_relocation, all: "0ba4ab7995ad8bdd9faab8c37ac538035241a8121559677edaafe9559114c259"
+  end
 
   depends_on :macos
 
@@ -44,7 +49,7 @@ class Zazzle < Formula
   def caveats
     <<~EOS
       Every tool runs through the launcher: zazzle TOOL ARGS (for example: zazzle daemon restart).
-      zazzle --version reports the running daemon's version. If it is older than 1.6.0, replace it with:
+      zazzle --version reports the running daemon's version. If it is older than 2.0.7, replace it with:
         zazzle daemon restart
       z is linked to zazzle unless another z was found. To keep z for something else:
         mkdir -p #{HOMEBREW_PREFIX}/etc/zazzle && touch #{HOMEBREW_PREFIX}/etc/zazzle/no-z && brew postinstall zazzle
