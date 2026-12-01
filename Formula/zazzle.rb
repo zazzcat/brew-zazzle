@@ -2,14 +2,14 @@
 class Zazzle < Formula
   desc "Agent tools behind one launcher: zazzle (and z), a C# indexer and macOS fixers"
   homepage "https://github.com/zazzcat/zazzle"
-  url "https://icelander.net/downloads/zazzle/v2.1.0/zazzle-macos-universal.tar.gz"
-  version "2.1.0"
-  sha256 "0d08bdbd5b4a6bd510e3835be4889013c56e7397e233c28a4281d1e9e6cb6416"
+  url "https://icelander.net/downloads/zazzle/v2.1.1/zazzle-macos-universal.tar.gz"
+  version "2.1.1"
+  sha256 "4a7f5a3cff9ab1f5a6135d0e645d2c52525b85e412b91dc064401a8bf210d4e0"
   license "Unlicense"
 
   bottle do
-    root_url "https://icelander.net/downloads/zazzle/v2.1.0"
-    sha256 cellar: :any_skip_relocation, all: "3fdd62ef99b2ec6af2b410237c7722efbf3a49477ef73cf5fb8e2a462d925bbe"
+    root_url "https://icelander.net/downloads/zazzle/v2.1.1"
+    sha256 cellar: :any_skip_relocation, all: "d8c1b4ed4813a0c77aa5299c1966afd3c4eba372572d86d22374904913bd2d5d"
   end
 
   depends_on :macos
@@ -49,7 +49,7 @@ class Zazzle < Formula
   def caveats
     <<~EOS
       Every tool runs through the launcher: zazzle TOOL ARGS (for example: zazzle daemon restart).
-      zazzle --version reports the running daemon's version. If it is older than 2.1.0, replace it with:
+      zazzle --version reports the running daemon's version. If it is older than 2.1.1, replace it with:
         zazzle daemon restart
       z is linked to zazzle unless another z was found. To keep z for something else:
         mkdir -p #{HOMEBREW_PREFIX}/etc/zazzle && touch #{HOMEBREW_PREFIX}/etc/zazzle/no-z && brew postinstall zazzle
