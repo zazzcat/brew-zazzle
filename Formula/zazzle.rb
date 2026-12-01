@@ -2,14 +2,14 @@
 class Zazzle < Formula
   desc "Agent tools behind one launcher: zazzle (and z), a C# indexer and macOS fixers"
   homepage "https://github.com/zazzcat/zazzle"
-  url "https://icelander.net/downloads/zazzle/v2.0.7/zazzle-macos-universal.tar.gz"
-  version "2.0.7"
-  sha256 "4b10a2100f37f3e9b302e023bc876457d4eaee7a281816d42d497777d3b08962"
+  url "https://icelander.net/downloads/zazzle/v2.0.8/zazzle-macos-universal.tar.gz"
+  version "2.0.8"
+  sha256 "6dad8a510f8d63ec8664a88698c73517fcb5f6f2fd961fdea394f259db8f4c49"
   license "Unlicense"
 
   bottle do
-    root_url "https://icelander.net/downloads/zazzle/v2.0.7"
-    sha256 cellar: :any_skip_relocation, all: "0ba4ab7995ad8bdd9faab8c37ac538035241a8121559677edaafe9559114c259"
+    root_url "https://icelander.net/downloads/zazzle/v2.0.8"
+    sha256 cellar: :any_skip_relocation, all: "b29ee4b70de90e2d0019e39086504be0d6d22764961e06f7f6776f3c5f360e08"
   end
 
   depends_on :macos
@@ -22,7 +22,7 @@ class Zazzle < Formula
   end
 
   # Expands the C# indexer for this CPU into libexec/zazzle, then gives zazzle the short name z: an earlier z
-  # of zazzle's own (either channel) is replaced, and none is made when another program has bin/z (or zoxide or
+  # of zazzle's own (also the retired zazzle-alpha formula's) is replaced, and none is made when another program has bin/z (or zoxide or
   # z.sh is installed, or /usr/local/bin/z exists) or HOMEBREW_PREFIX/etc/zazzle/no-z asks for none.
   post_install_steps do
     run "/bin/sh",
@@ -49,7 +49,7 @@ class Zazzle < Formula
   def caveats
     <<~EOS
       Every tool runs through the launcher: zazzle TOOL ARGS (for example: zazzle daemon restart).
-      zazzle --version reports the running daemon's version. If it is older than 2.0.7, replace it with:
+      zazzle --version reports the running daemon's version. If it is older than 2.0.8, replace it with:
         zazzle daemon restart
       z is linked to zazzle unless another z was found. To keep z for something else:
         mkdir -p #{HOMEBREW_PREFIX}/etc/zazzle && touch #{HOMEBREW_PREFIX}/etc/zazzle/no-z && brew postinstall zazzle
@@ -59,8 +59,8 @@ class Zazzle < Formula
   test do
     assert_match "zazzle", shell_output("#{bin}/zazzle version")
     assert_match "daemon", shell_output("#{bin}/zazzle daemon --version")
-    assert_match "zazz", shell_output("#{bin}/zazzle zazz help")
-    assert_match "csharp-indexer", shell_output("#{bin}/zazzle csharp-indexer --version")
+    assert_match "zazz", shell_output("#{bin}/zazzle code zazz help")
+    assert_match "csharp-indexer", shell_output("#{bin}/zazzle code csharp-indexer --version")
     assert_match "tools", shell_output("#{bin}/zazzle tools")
   end
 end
