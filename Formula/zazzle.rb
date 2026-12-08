@@ -1,15 +1,15 @@
 # Homebrew formula for zazzle; written by release/formula.sh on each release.
 class Zazzle < Formula
   desc "z* services behind one launcher: zazzle (and z), CI, bots and zazz scripts"
-  homepage "https://github.com/zazzcat/zazzle"
-  url "https://icelander.net/downloads/zazzle/v2.5.0/zazzle-macos-universal.tar.gz"
-  version "2.5.0"
-  sha256 "d88cf315aac500b094c6b24553ae5abb126b91df2c6b8f67004094d05e075c48"
+  homepage "https://github.com/zazzcat/z/tree/main/zazzle"
+  url "https://icelander.net/downloads/zazzle/v2.5.1/zazzle-macos-universal.tar.gz"
+  version "2.5.1"
+  sha256 "220857854abde32ed71104ece0d4c3248282c9b2f61ef50639b7bf6cfc7f98b7"
   license "Unlicense"
 
   bottle do
-    root_url "https://icelander.net/downloads/zazzle/v2.5.0"
-    sha256 cellar: :any_skip_relocation, all: "e4911925b898351f1b0e448ba43fd36094507b7ece934a840ef335a34c014aec"
+    root_url "https://icelander.net/downloads/zazzle/v2.5.1"
+    sha256 cellar: :any_skip_relocation, all: "cff85b587a29a38e8ce00913f74b36f6747dfca07134f492874e4ef0b9f10d4f"
   end
 
   depends_on :macos
