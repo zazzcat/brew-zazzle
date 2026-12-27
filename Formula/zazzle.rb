@@ -2,14 +2,14 @@
 class Zazzle < Formula
   desc "z* services behind one launcher: zazzle (and z), CI, bots and zazz scripts"
   homepage "https://github.com/zazzcat/z/tree/main/zazzle"
-  url "https://icelander.net/downloads/zazzle/v3.0.1/zazzle-macos-universal.tar.gz"
-  version "3.0.1"
-  sha256 "33f8cb9a02b756e0cdb3094783e259ff9a2969f67821cd63fe38d7737af5cc25"
+  url "https://icelander.net/downloads/zazzle/v3.1.0/zazzle-macos-universal.tar.gz"
+  version "3.1.0"
+  sha256 "9d562dd1628eb18c8141528eb0da6976a902be002dd70973434db841154b2964"
   license "Unlicense"
 
   bottle do
-    root_url "https://icelander.net/downloads/zazzle/v3.0.1"
-    sha256 cellar: :any_skip_relocation, all: "47b70865e479f8f861c6da503bf038c590da5557c2d2298e507b899f96d873db"
+    root_url "https://icelander.net/downloads/zazzle/v3.1.0"
+    sha256 cellar: :any_skip_relocation, all: "872f48add34b5f97bdd119bc009b298014ea442265b7f9f91a099500f36d59a8"
   end
 
   depends_on :macos
